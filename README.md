@@ -73,20 +73,20 @@ Landing → Streaming Ingestion → Transformation → Delta Tables → Analytic
 ---
 
 ## 📁 Project Structure
-databricks-fire-incidents-pipeline/
-│
-├── README.md
-│
-├── notebooks/
-│ ├── simple_deltatables.html
-│ ├── medium_autoloader.html
-│ ├── complex_dlt.html
-│
-├── src/
-│ ├── streaming_pipeline.py
-│ ├── delta_tables.sql
-│ ├── dlt_pipeline.sql
 
+    databricks-fire-incidents-pipeline/
+    │
+    ├── README.md
+    │
+    ├── notebooks/
+    │   ├── simple_deltatables.html
+    │   ├── medium_autoloader.html
+    │   ├── complex_dlt.html
+    │
+    ├── src/
+        ├── streaming_pipeline.py
+        ├── delta_tables.sql
+        ├── dlt_pipeline.sql
 ---
 
 ## 📁 Source Code
