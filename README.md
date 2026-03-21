@@ -1,27 +1,33 @@
-# Real-Time Data Ingestion using Databricks Auto Loader
+# Databricks Data Engineering Case Study
 
-This project demonstrates a real-time data ingestion pipeline built using Databricks Auto Loader.
+This repository contains implementation of data engineering pipelines using Databricks, including batch and streaming processing.
 
 ## 📌 Overview
-- Ingested fire calls and fire incidents datasets from DBFS landing zone
-- Used Auto Loader (cloudFiles) for streaming ingestion
-- Processed data using PySpark Structured Streaming
-- Stored data in Delta Lake tables
-- Implemented checkpointing for fault tolerance
+This project demonstrates:
+- Batch data processing using Delta Tables
+- Real-time data ingestion using Auto Loader
+- Data pipeline orchestration using Delta Live Tables (DLT)
 
-## ⚙️ Tech Stack
+## ⚙️ Technologies Used
 - Databricks
 - PySpark
 - Delta Lake
-- Auto Loader
+- Auto Loader (cloudFiles)
 - SQL
 
 ## 📂 Project Files
-- Medium_CaseStudy_Streaming_Autoloader.html → Streaming pipeline implementation
-- Simple_CaseStudy_deltatables.html → Batch processing using Delta tables
+
+- **Simple_CaseStudy_deltatables.html**  
+  → Batch processing using Delta Tables  
+
+- **Medium_CaseStudy_AutoLoader.html**  
+  → Streaming ingestion using Auto Loader  
+
+- **Complex_CaseStudy_DeltaLiveTables.html**  
+  → Pipeline automation using Delta Live Tables  
 
 ## 🚀 Key Features
 - Real-time streaming ingestion
-- Schema handling and data transformation
+- Schema handling and transformation
 - Delta Lake storage with ACID properties
-- Fault-tolerant pipeline using checkpointing
+- Fault-tolerant pipelines using checkpointing
