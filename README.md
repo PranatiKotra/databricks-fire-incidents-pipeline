@@ -1,133 +1,60 @@
-# Databricks Data Engineering Pipeline – Fire Incidents Case Study
+# Databricks Fire Incidents Case Study
 
-Built an end-to-end data engineering pipeline using Databricks, covering batch processing, real-time streaming, and pipeline orchestration.
+A learning project using San Francisco fire-call and incident CSVs to explore batch SQL, incremental file ingestion and declarative Bronze–Silver–Gold tables. These are three implementations of the datasets, rather than one production deployment.
 
----
+## A saved completed pipeline run
 
-## 📌 Project Overview
+![Databricks run marked Completed on 22 January 2026, with Fire Calls and Fire Incidents Bronze, Silver and Gold branches.](docs/images/dlt-completed.png)
 
-This project demonstrates how to design and implement scalable data pipelines using Databricks.
+The recovered screenshot records `Sffd_Pipeline` completed on **22 January 2026 at 5:23 PM**, as displayed in the original capture. Fire Calls flows into three Gold aggregates; Fire Incidents has its own Bronze, Silver and Gold chain. This is a historical training run, not a new execution or a benchmark.
 
-It includes:
-- Batch processing using Delta Tables  
-- Real-time data ingestion using Auto Loader  
-- Pipeline orchestration using Delta Live Tables (DLT)  
+[View full size](docs/images/dlt-completed.png) · [Screenshot walkthrough](docs/notebook-screenshots.md) · [Portfolio case study](https://kpranathi.in/projects/fire-incidents.html)
 
----
+## Implementations
 
-## ❓ Problem Statement
+| Approach | Source | Notebook export | What it covers |
+| --- | --- | --- | --- |
+| Batch SQL | [delta_tables.sql](src/delta_tables.sql) | [Simple Delta tables](notebooks/simple_deltatables.html) | CSV views, type/date conversions, Delta materialization and analytical queries |
+| Incremental files | [streaming_pipeline.py](src/streaming_pipeline.py) | [Auto Loader](notebooks/medium_autoloader.html) | Explicit schemas, Auto Loader reads and checkpointed Delta writes |
+| Declarative layers | [dlt_pipeline.sql](src/dlt_pipeline.sql) | [Complex DLT](notebooks/complex_dlt.html) | Bronze ingestion, Silver aliases and Gold counts, average delays and injury totals |
 
-Organizations receive large volumes of data from multiple sources (e.g., fire call logs and incident reports).  
+Download the HTML exports and open them in a browser to follow the saved cells and results. The exports reference Databricks-hosted frontend assets, so an internet connection may be needed. The screenshots can be viewed directly on GitHub.
 
-Traditional systems struggle to:
-- Handle real-time data ingestion  
-- Maintain data consistency  
-- Scale efficiently  
+## Batch table creation
 
-👉 This project solves these challenges using modern data engineering tools.
+![Successful SQL cell creates fire_calls_delta using Delta from the fire_calls view at the explicit stage1_spark location.](docs/images/batch-delta-created.png)
 
----
+Captured on 27 January 2026, this cell matches the simple notebook's Delta write. The DDL output says “No rows returned”; it is not a count of ingested records. The notebook also contains saved analytical query results.
 
-## 🎯 Objective
+## Source headers and the Bronze layer
 
-- Build a scalable data pipeline for fire incident datasets  
-- Enable real-time ingestion and processing  
-- Store data in a reliable format for analytics  
-- Ensure fault tolerance and consistency  
+![Revised Bronze SQL enables Delta column mapping and reads CSV input with header and inferSchema set to true.](docs/images/bronze-column-mapping.png)
 
----
+The revised DLT source enables `delta.columnMapping.mode = name` for source headers containing spaces. Fire Calls Silver aliases fields such as `Call Number` and retains `City`; Fire Incidents Silver aliases `Fire Injuries` as `Fire_Injuries`. This matches the revised local notebook export and the SQL already committed in this repository.
 
-## ⚙️ Architecture
+## Environment and execution scope
 
-Landing → Streaming Ingestion → Transformation → Delta Tables → Analytics
+The examples expect externally staged CSVs in environment-specific DBFS paths:
 
-- Data is ingested from DBFS landing zone  
-- Auto Loader processes incoming files incrementally  
-- Data is transformed using PySpark and SQL  
-- Stored in Delta Lake tables for analysis  
+```text
+dbfs:/FileStore/tables/sfdatasets/landing/sffirecalls
+dbfs:/FileStore/tables/sfdatasets/landing/sffireincidents
+```
 
----
+They use the San Francisco fire-call and incident datasets referenced by the training exercise. Dataset files, runtime configuration, permissions and compute are not bundled here. Batch and streaming cells require a suitably configured Databricks environment; DLT definitions require a configured pipeline. Historical DBFS and metastore assumptions need checking before attempting a run in a different workspace.
 
-## 🚀 Implementation Details
+## Remaining work
 
-### 🔹 1. Batch Processing (Delta Tables)
-- Cleaned and transformed raw datasets  
-- Created structured Delta tables  
-- Performed aggregations and queries  
+- Document exact inputs, runtime, permissions and configurable paths to reproduce the historical run.
+- Validate CSV headers against the streaming schemas; the Python reads do not explicitly set `header=true`.
+- Reconcile Gold values against known inputs and add automated quality tests.
+- Define business keys and duplicate, replay and correction policies.
+- Test streaming stop/restart behavior using the same checkpoints.
+- Measure throughput, latency and cost on a documented workload before making performance claims.
+- Add scheduling and operational monitoring if the examples are extended into a deployment.
 
----
+The completed graph demonstrates historical DLT execution. It does not establish production operation, fault-tolerant recovery, exactly-once business semantics or validated aggregate correctness.
 
-### 🔹 2. Streaming Pipeline (Auto Loader + PySpark)
-- Used Auto Loader (`cloudFiles`) for incremental ingestion  
-- Implemented Structured Streaming using PySpark  
-- Applied schema handling and data validation  
-- Configured checkpointing for fault tolerance  
+## Screenshot provenance
 
----
-
-### 🔹 3. Delta Live Tables (DLT)
-- Built automated data pipeline  
-- Managed transformations declaratively  
-- Ensured data quality and pipeline reliability  
-
----
-
-## 📁 Project Structure
-
-    databricks-fire-incidents-pipeline/
-    │
-    ├── README.md
-    │
-    ├── notebooks/
-    │   ├── simple_deltatables.html
-    │   ├── medium_autoloader.html
-    │   ├── complex_dlt.html
-    │
-    ├── src/
-        ├── streaming_pipeline.py
-        ├── delta_tables.sql
-        ├── dlt_pipeline.sql
----
-
-## 📁 Source Code
-
-- **streaming_pipeline.py**  
-  → PySpark Structured Streaming implementation  
-
-- **delta_tables.sql**  
-  → Batch processing and Delta table transformations  
-
-- **dlt_pipeline.sql**  
-  → Delta Live Tables pipeline  
-
----
-
-## ⚙️ Technologies Used
-
-- Databricks  
-- PySpark  
-- Delta Lake  
-- Auto Loader (cloudFiles)  
-- SQL  
-
----
-
-## 🧠 Key Learnings
-
-- Implemented real-time data ingestion using Auto Loader  
-- Understood schema handling and data standardization  
-- Worked with Delta Lake for scalable storage  
-- Learned importance of checkpointing in streaming pipelines  
-- Debugged real-world issues in data ingestion and transformation  
-
----
-
-## 📌 Note
-
-To view notebooks properly, download the HTML files and open them in a browser.
-
----
-
-## 📈 Outcome
-
-Successfully built a scalable and fault-tolerant data pipeline capable of handling both batch and streaming data using Databricks.
+The three images are lossless crops of original notebook captures. No SQL, status, results or graph nodes were generated, recolored or replaced. The pipeline crop excludes the workspace identity panel. [manifest.json](docs/images/manifest.json) records original filenames, SHA-256 hashes and crop rectangles; [prepare_screenshots.ps1](scripts/prepare_screenshots.ps1) reproduces the crops from the local originals. Original screenshots remain private local files.
